@@ -2,6 +2,7 @@ package com.gayan.mvvmcurrencyconverter.main
 
 import com.gayan.mvvmcurrencyconverter.data.models.CurrencyAPI
 import com.gayan.mvvmcurrencyconverter.data.models.CurrencyResponse
+import com.gayan.mvvmcurrencyconverter.util.Constants.Companion.API_KEY
 import com.gayan.mvvmcurrencyconverter.util.Resource
 import javax.inject.Inject
 
@@ -10,7 +11,7 @@ class DefaultMainRepository @Inject constructor(
 ) : MainRepository{
     override suspend fun getRates(base: String): Resource<CurrencyResponse> {
         return  try {
-            val response = api.getRates(base)
+            val response = api.getRates(API_KEY, base)
             val result = response.body()
             if(response.isSuccessful && result != null) {
                 Resource.Success(result)
